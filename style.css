@@ -1,0 +1,511 @@
+:root {
+    --bg-cream: #FDF8F5;
+    --primary-rose: #A36262;
+    --primary-rose-hover: #8C5252;
+    --dark-text: #4A3535;
+    --light-text: #7A6565;
+    --white: #FFFFFF;
+    --transition-speed: 0.6s;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--dark-text);
+    overflow-x: hidden;
+    height: 100vh;
+}
+
+/* Navbar Layout */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--primary-rose);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--light-text);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a.active {
+    color: var(--primary-rose);
+    font-weight: 600;
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--primary-rose);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Section Controller */
+.section {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-speed) ease-in-out;
+    padding-top: 80px;
+}
+
+.section.active {
+    opacity: 1;
+    pointer-events: auto;
+    position: relative;
+}
+
+/* BUTTON STYLE */
+.btn-primary {
+    background-color: var(--primary-rose);
+    color: var(--white);
+    border: none;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(163, 98, 98, 0.2);
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-rose-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(163, 98, 98, 0.3);
+}
+
+/* HALAMAN 1: THE GATE */
+#section-gate {
+    padding-top: 0;
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)), 
+                url('foto\ mba\ tya.jpeg') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+}
+
+#section-gate .navbar {
+    background: transparent;
+}
+#section-gate .navbar .nav-logo {
+    color: var(--white);
+}
+#section-gate .navbar .icon-btn {
+    color: var(--white);
+}
+
+.gate-content {
+    max-width: 600px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    animation: fadeInDown 1s ease;
+}
+
+.sparkle-badge {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.gate-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.gate-subtitle {
+    font-size: 16px;
+    font-weight: 300;
+    opacity: 0.9;
+    max-width: 450px;
+    line-height: 1.5;
+}
+
+.volume-pill {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #FFEAEA;
+    margin-top: 4px;
+    margin-bottom: 12px;
+}
+
+/* HALAMAN 2: THE HEART */
+.heart-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    width: 100%;
+}
+
+.envelope-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.envelope-card {
+    background: #FFFDFB;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(74, 53, 53, 0.06);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    width: 85%;
+    aspect-ratio: 1/1;
+}
+
+.envelope-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/leaves.png');
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+.letter-box {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 45px;
+    box-shadow: 0 24px 50px rgba(74, 53, 53, 0.05);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.letter-icon-top {
+    display: flex;
+    justify-content: center;
+    color: var(--primary-rose);
+    opacity: 0.7;
+}
+
+.letter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: var(--primary-rose);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.letter-salutation {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: -5px;
+}
+
+.letter-body {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--dark-text);
+    text-align: justify;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.letter-closing {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--primary-rose);
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.letter-box .btn-primary {
+    align-self: flex-start;
+    margin-top: 10px;
+}
+
+.decor-leaf {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    opacity: 0.15;
+    color: var(--primary-rose);
+}
+
+/* HALAMAN 3: THE SURPRISE */
+.surprise-container {
+    max-width: 600px;
+    margin: auto;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    min-height: calc(100vh - 160px);
+    position: relative;
+}
+
+.surprise-tag {
+    font-size: 14px;
+    color: var(--primary-rose);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.surprise-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+/* Gift Animation Styles */
+.gift-box-wrapper {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    cursor: pointer;
+    margin-bottom: 40px;
+    perspective: 1000px;
+}
+
+.gift-box-svg {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s ease;
+}
+
+.gift-box-wrapper:hover .gift-box-svg {
+    transform: scale(1.05) rotate(2deg);
+}
+
+/* Interactive Card Voucher */
+.voucher-card {
+    position: absolute;
+    top: 10%;
+    left: 5%;
+    width: 90%;
+    background: linear-gradient(135deg, #FFF6F6 0%, #FFEAEA 100%);
+    border: 2px dashed var(--primary-rose);
+    border-radius: 16px;
+    padding: 30px 20px;
+    box-shadow: 0 20px 40px rgba(163, 98, 98, 0.15);
+    opacity: 0;
+    transform: scale(0.5) translateY(100px);
+    pointer-events: none;
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.voucher-card.reveal {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    pointer-events: auto;
+}
+
+.gift-box-wrapper.opened .gift-box-svg {
+    opacity: 0;
+    transform: scale(0.8) translateY(-50px);
+    pointer-events: none;
+}
+
+.voucher-badge {
+    background: var(--primary-rose);
+    color: var(--white);
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.voucher-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary-rose);
+}
+
+.voucher-desc {
+    font-size: 13px;
+    color: var(--light-text);
+    line-height: 1.4;
+}
+
+.footer-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--primary-rose);
+    font-size: 15px;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+/* Confetti Effect */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    opacity: 0.8;
+    border-radius: 50%;
+    animation: fall 3s linear forwards;
+}
+
+/* Audio Element Controls */
+#music-control-floating {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--white);
+    border: 1px solid rgba(163, 98, 98, 0.2);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    cursor: pointer;
+    z-index: 1000;
+    color: var(--primary-rose);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+#music-control-floating.visible {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+    .heart-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .envelope-card {
+        width: 65%;
+        margin: auto;
+    }
+    .navbar {
+        padding: 20px;
+    }
+    .nav-links {
+        display: none;
+    }
+    .gate-title {
+        font-size: 36px;
+    }
+    .letter-box {
+        padding: 30px;
+    }
+}
